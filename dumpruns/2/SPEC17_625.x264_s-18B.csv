@@ -1,0 +1,2 @@
+trace,l1_events,llc_demand_misses,late_prefetches,llc_prefetch_misses,l1_stream,l1_stride,l1_deltaset,l1_reuse,l1_indirect,l1_chase,l1_cold,llc_unmatched,llc_late,llc_pagecross,llc_stream,llc_stride,llc_deltaset,llc_reuse,llc_indirect,llc_chase,llc_cold,llcbase_stream,llcbase_stride,llcbase_deltaset,llcbase_reuse,llcbase_indirect,llcbase_chase,llcbase_cold
+SPEC17_625.x264_s-18B,579398,45121,1021,73735,45890,42506,82417,387468,4911,788,15418,1535,1021,9086,4859,2126,15080,15,2244,456,9720,5363,4370,22378,15,2278,464,9739

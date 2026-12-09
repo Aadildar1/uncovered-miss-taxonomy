@@ -1,0 +1,2 @@
+trace,l1_events,llc_demand_misses,late_prefetches,llc_prefetch_misses,l1_stream,l1_stride,l1_deltaset,l1_reuse,l1_indirect,l1_chase,l1_cold,llc_unmatched,llc_late,llc_pagecross,llc_stream,llc_stride,llc_deltaset,llc_reuse,llc_indirect,llc_chase,llc_cold,llcbase_stream,llcbase_stride,llcbase_deltaset,llcbase_reuse,llcbase_indirect,llcbase_chase,llcbase_cold
+SPEC17_628.pop2_s-17B,6236076,232547,86333,379215,2084262,48295,1239622,2842946,15884,2685,2382,4336,86333,7869,26403,11115,161961,4287,12710,2276,1590,61584,12565,217513,5690,13197,2324,1671

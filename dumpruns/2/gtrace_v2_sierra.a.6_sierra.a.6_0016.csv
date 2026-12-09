@@ -1,0 +1,2 @@
+trace,l1_events,llc_demand_misses,late_prefetches,llc_prefetch_misses,l1_stream,l1_stride,l1_deltaset,l1_reuse,l1_indirect,l1_chase,l1_cold,llc_unmatched,llc_late,llc_pagecross,llc_stream,llc_stride,llc_deltaset,llc_reuse,llc_indirect,llc_chase,llc_cold,llcbase_stream,llcbase_stride,llcbase_deltaset,llcbase_reuse,llcbase_indirect,llcbase_chase,llcbase_cold
+gtrace_v2_sierra.a.6_sierra.a.6_0016,7285193,1637666,30563,1708610,57976,91413,414016,6017633,9573,40860,653722,638387,30563,7449,5002,14512,31915,407390,7640,35432,489939,7030,16538,42666,417802,7731,36057,502018
