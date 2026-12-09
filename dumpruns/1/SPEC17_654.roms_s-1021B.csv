@@ -1,0 +1,2 @@
+trace,l1_events,llc_demand_misses,late_prefetches,llc_prefetch_misses,l1_stream,l1_stride,l1_deltaset,l1_reuse,l1_indirect,l1_chase,l1_cold,llc_unmatched,llc_late,llc_pagecross,llc_stream,llc_stride,llc_deltaset,llc_reuse,llc_indirect,llc_chase,llc_cold,llcbase_stream,llcbase_stride,llcbase_deltaset,llcbase_reuse,llcbase_indirect,llcbase_chase,llcbase_cold
+SPEC17_654.roms_s-1021B,451533,16963,2014,86391,188884,68839,58429,126221,179,1167,7814,74,2014,2288,1797,2,10870,115,172,690,955,3448,1719,11745,116,175,690,1010
