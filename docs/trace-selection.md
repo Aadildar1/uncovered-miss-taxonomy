@@ -37,6 +37,22 @@ it gave a convenient answer.
    classify. Condition (b) uses only the baseline miss count, never the class
    shares. Every replacement is recorded in the progress log.
 
+### Clarifications to step 7 (written 2026-12-10, before any reserve result existed)
+
+The baseline run showed that six study traces fall under condition (b), five of
+them in SPEC17, which has only four reserves. Step 7 did not say what happens
+then, so three points are fixed here, before the reserve traces were simulated:
+
+- Reserves have no role of their own. A reserve takes the role (train or
+  held-out) of the trace it replaces. Failing traces are handled in pick order.
+- A reserve whose own baseline MPKI is below 0.1 is skipped, for the same
+  reason the original was.
+- If a suite runs out of reserves, the failing trace is dropped and the suite
+  keeps fewer than 8 traces. No trace outside the frozen list is added.
+
+`analysis/apply_replacements.py` applies this mechanically and writes
+`configs/traces_final.csv`.
+
 ## Run settings
 
 | Setting | Value | Source |

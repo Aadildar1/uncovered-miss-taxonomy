@@ -1,18 +1,18 @@
 diff --git a/inc/p04_missdump.h b/inc/p04_missdump.h
 new file mode 100755
-index 0000000..b4de996
+index 0000000..02f1852
 --- /dev/null
 +++ b/inc/p04_missdump.h
 @@ -0,0 +1,117 @@
 +// P04 miss dump: records the misses, and the demand hits on prefetched lines,
-+// of selected caches (the first-level data cache and the LLC by default).
++// of selected caches (first-level data cache, second-level cache and LLC by default).
 +//
 +// It only observes. It never changes a packet, a queue or a statistic, so the
 +// simulated machine behaves exactly as without it. Logging is off unless the
 +// environment variable P04_DUMP names an output file.
 +//
 +//   P04_DUMP=/path/out.bin.gz    output file (gzip-compressed binary records)
-+//   P04_DUMP_CACHE=cpu0_L1D,LLC  comma-separated cache names (this is the default)
++//   P04_DUMP_CACHE=cpu0_L1D,cpu0_L2C,LLC  comma-separated cache names (the default)
 +//
 +// One 48-byte little-endian record per event:
 +//   u64 cycle      simulated cycle of the event
@@ -58,7 +58,7 @@ index 0000000..b4de996
 +
 +struct sink {
 +  gzFile file = nullptr;
-+  std::vector<std::string> cache_names{"cpu0_L1D", "LLC"};
++  std::vector<std::string> cache_names{"cpu0_L1D", "cpu0_L2C", "LLC"};
 +  bool enabled = false;
 +
 +  sink()
