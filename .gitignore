@@ -1,0 +1,8 @@
+# Large or generated files stay out of git
+traces/
+dumps/
+*.champsimtrace.xz
+*.xz
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
