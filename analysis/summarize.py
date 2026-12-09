@@ -1,9 +1,12 @@
 """Turn per-trace classifier output into tables and figures.
 
-Usage:  python analysis/summarize.py RUN_DIR OUT_DIR
-  RUN_DIR  folder with one <trace>.csv (from classify.py) and one ChampSim
-           output .txt per trace
+Usage:  python analysis/summarize.py OUT_DIR RUN_DIR [RUN_DIR ...]
   OUT_DIR  where tables (CSV) and figures (PNG) are written
+  RUN_DIR  folders with one <trace>.csv (from classify.py) and one ChampSim
+           output .txt per trace
+
+Only traces listed in configs/traces_final.csv are used (the frozen list after
+the replacement rule, see analysis/apply_replacements.py).
 
 Per trace, a class share is: misses of that class / all remaining misses, where
 "remaining misses" = LLC demand misses + late prefetches. Per suite we report
@@ -23,12 +26,13 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
-CLASSES = ["stream", "stride", "deltaset", "pagecross", "late", "indirect", "chase", "reuse", "cold"]
+CLASSES = ["stream", "stride", "deltaset", "pagecross", "late", "indirect", "chase", "reuse", "cold", "code", "other"]
 LABELS = {"stream": "Stream", "stride": "Constant stride", "deltaset": "Delta-set", "pagecross": "Page-cross",
           "late": "Late prefetch", "indirect": "Indirect (independent)", "chase": "Pointer chase (serial)",
-          "reuse": "Long reuse", "cold": "Cold"}
+          "reuse": "Long reuse", "cold": "Cold", "code": "Instruction fetch (code)",
+          "other": "Unclassified"}
 COLORS = {"stream": "#0072B2", "stride": "#56B4E9", "deltaset": "#009E73", "pagecross": "#F0E442", "late": "#E69F00",
-          "indirect": "#D55E00", "chase": "#CC79A7", "reuse": "#7F7F7F", "cold": "#222222"}
+          "indirect": "#D55E00", "chase": "#CC79A7", "reuse": "#7F7F7F", "cold": "#222222", "code": "#B8A1D9", "other": "#DDDDDD"}
 SUITES = ["SPEC17", "ai-ml", "gtrace_v2", "Graph"]
 SUITE_LABELS = {"SPEC17": "SPEC17", "ai-ml": "AI-ML", "gtrace_v2": "Google", "Graph": "Graph"}
 EXT = re.compile(r"\.(champsimtrace|champsim|trace)\.(xz|gz)$")
@@ -39,13 +43,15 @@ def stem(path):
     return EXT.sub("", path).replace("/", "_")
 
 
-def load(run_dir):
+def load(run_dirs):
     study = {}
-    with open(ROOT / "configs" / "traces_study.csv", encoding="utf-8") as fh:
+    with open(ROOT / "configs" / "traces_final.csv", encoding="utf-8") as fh:
         for r in csv.DictReader(fh):
             study[stem(r["path"])] = r
     stats = {}
-    for txt in run_dir.glob("*.txt"):
+    txts = [t for d in run_dirs for t in sorted(d.glob("*.txt"))]
+    csvs = [c for d in run_dirs for c in sorted(d.glob("*.csv"))]
+    for txt in txts:
         text = txt.read_text(encoding="utf-8", errors="replace")
         m = re.search(r"^== trace: (\S+)", text, re.M)
         if not m:
@@ -58,7 +64,7 @@ def load(run_dir):
                                        "llc_load_misses": int(ld.group(1)) if ld else 0,
                                        "llc_rfo_misses": int(rfo.group(1)) if rfo else 0}
     rows = []
-    for f in sorted(run_dir.glob("*.csv")):
+    for f in csvs:
         with open(f, encoding="utf-8") as fh:
             for r in csv.DictReader(fh):
                 key = r["trace"]
@@ -67,11 +73,16 @@ def load(run_dir):
                 total = int(r["llc_demand_misses"]) + int(r["late_prefetches"])
                 row = {"trace": key, "suite": study[key]["suite"], "role": study[key]["role"],
                        "application": study[key]["application"], **stats[key], "remaining_misses": total,
-                       "late_prefetches": int(r["late_prefetches"]), "unmatched": int(r["llc_unmatched"])}
+                       "late_prefetches": int(r["late_prefetches"])}
                 row["remaining_mpki"] = 1000 * total / row["instructions"]
                 row["llc_load_mpki"] = 1000 * row["llc_load_misses"] / row["instructions"]
+                code = int(r.get("llc_code", 0))
+                counts = {c: int(r[f"llc_{c}"]) for c in CLASSES[:-2]}
+                counts["code"], counts["other"] = code, int(r["llc_unmatched"]) - code
                 for c in CLASSES:
-                    row[f"share_{c}"] = int(r[f"llc_{c}"]) / total if total else 0.0
+                    row[f"share_{c}"] = counts[c] / total if total else 0.0
+                for k in ("data_miss_ips", "ips_for_50pct", "ips_for_90pct"):
+                    row[k] = int(r.get(k, 0))
                 rows.append(row)
     return rows
 
@@ -85,9 +96,9 @@ def boot_ci(values, rng):
 
 
 def main():
-    run_dir, out = Path(sys.argv[1]), Path(sys.argv[2])
+    out, run_dirs = Path(sys.argv[1]), [Path(a) for a in sys.argv[2:]]
     out.mkdir(parents=True, exist_ok=True)
-    rows = load(run_dir)
+    rows = load(run_dirs)
     rng = np.random.default_rng(SEED)
 
     with open(out / "per_trace.csv", "w", newline="", encoding="utf-8") as fh:

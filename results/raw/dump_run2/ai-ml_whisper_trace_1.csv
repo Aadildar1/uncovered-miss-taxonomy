@@ -1,0 +1,2 @@
+trace,l1_events,llc_demand_misses,late_prefetches,llc_prefetch_misses,l1_stream,l1_stride,l1_deltaset,l1_reuse,l1_indirect,l1_chase,l1_cold,llc_unmatched,llc_late,llc_pagecross,llc_stream,llc_stride,llc_deltaset,llc_reuse,llc_indirect,llc_chase,llc_cold,llcbase_stream,llcbase_stride,llcbase_deltaset,llcbase_reuse,llcbase_indirect,llcbase_chase,llcbase_cold
+ai-ml_whisper_trace_1,4481418,260909,643385,879733,0,2257236,1113390,1108608,43,32,2109,0,643385,67141,0,167148,13482,11037,25,8,2068,0,817235,62286,22640,37,23,2073

@@ -1,0 +1,2 @@
+trace,l1_events,llc_demand_misses,late_prefetches,llc_prefetch_misses,l1_stream,l1_stride,l1_deltaset,l1_reuse,l1_indirect,l1_chase,l1_cold,llc_unmatched,llc_late,llc_pagecross,llc_stream,llc_stride,llc_deltaset,llc_reuse,llc_indirect,llc_chase,llc_cold,llcbase_stream,llcbase_stride,llcbase_deltaset,llcbase_reuse,llcbase_indirect,llcbase_chase,llcbase_cold
+ai-ml_stable-diffusion.cpp-v2-1_768-nonema-pruned.3,25992432,466610,689072,1020185,8325,13782614,10024593,2165860,3186,7578,276,0,689072,59716,0,329750,58603,13890,1032,3420,199,0,941213,180067,25789,2446,5941,226

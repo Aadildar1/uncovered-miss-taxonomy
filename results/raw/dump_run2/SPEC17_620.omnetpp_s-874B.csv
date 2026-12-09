@@ -1,0 +1,2 @@
+trace,l1_events,llc_demand_misses,late_prefetches,llc_prefetch_misses,l1_stream,l1_stride,l1_deltaset,l1_reuse,l1_indirect,l1_chase,l1_cold,llc_unmatched,llc_late,llc_pagecross,llc_stream,llc_stride,llc_deltaset,llc_reuse,llc_indirect,llc_chase,llc_cold,llcbase_stream,llcbase_stride,llcbase_deltaset,llcbase_reuse,llcbase_indirect,llcbase_chase,llcbase_cold
+SPEC17_620.omnetpp_s-874B,5185874,1004553,77169,2635758,35036,150661,729122,4238614,854,3416,28171,69,77169,135635,526,5397,56588,786162,603,3048,16525,651,37085,198355,824499,630,3072,17361

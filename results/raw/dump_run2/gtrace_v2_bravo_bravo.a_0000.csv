@@ -1,0 +1,2 @@
+trace,l1_events,llc_demand_misses,late_prefetches,llc_prefetch_misses,l1_stream,l1_stride,l1_deltaset,l1_reuse,l1_indirect,l1_chase,l1_cold,llc_unmatched,llc_late,llc_pagecross,llc_stream,llc_stride,llc_deltaset,llc_reuse,llc_indirect,llc_chase,llc_cold,llcbase_stream,llcbase_stride,llcbase_deltaset,llcbase_reuse,llcbase_indirect,llcbase_chase,llcbase_cold
+gtrace_v2_bravo_bravo.a_0000,6700216,1773817,39555,1742886,154479,176691,596229,5103944,7564,75429,585880,658001,39554,88876,22093,7474,59165,409547,5924,66740,455998,25732,84469,87720,418854,6073,67322,465201

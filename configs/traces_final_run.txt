@@ -1,0 +1,34 @@
+# Final classification run: the study traces that pass the baseline MPKI threshold
+# (docs/trace-selection.md, step 7) plus the reserve candidates, in list order.
+SPEC17/620.omnetpp_s-874B.champsimtrace.xz
+SPEC17/623.xalancbmk_s-10B.champsimtrace.xz
+SPEC17/603.bwaves_s-891B.champsimtrace.xz
+ai-ml/llama2.c-stories42M.3.champsimtrace.gz
+ai-ml/vit.cpp-base-ggml-model-f16.gguf.armadillo.1.champsimtrace.gz
+ai-ml/clip_trace_4.champsimtrace.gz
+ai-ml/vit.cpp-large-ggml-model-f16.gguf.armadillo.3.champsimtrace.gz
+ai-ml/whisper_trace_1.champsimtrace.gz
+ai-ml/stable-diffusion.cpp-sd-v1-4.ckpt.4.champsimtrace.gz
+ai-ml/stable-diffusion.cpp-v2-1_768-nonema-pruned.3.champsimtrace.gz
+ai-ml/llama2.c-stories110M.2.champsimtrace.gz
+gtrace_v2/yankee/yankee_0041.champsim.gz
+gtrace_v2/whiskey/whiskey_0001.champsim.gz
+gtrace_v2/tango/tango_0049.champsim.gz
+gtrace_v2/tahoe/tahoe_0000.champsim.gz
+gtrace_v2/charlie/charlie_0010.champsim.gz
+gtrace_v2/sierra.a.6/sierra.a.6_0016.champsim.gz
+gtrace_v2/bravo/bravo.a_0000.champsim.gz
+gtrace_v2/arizona/arizona_0004.champsim.gz
+Graph/GAP/cc-5.trace.gz
+Graph/GMS/gms.triangle_count.soc-pokec-relationships.slice-677.champsimtrace.gz
+Graph/Ligra/ligra_Triangle.com-lj.ungraph.gcc_6.3.0_O3.drop_25000M.length_250M.champsimtrace.xz
+Graph/GAP/sssp-10.trace.gz
+Graph/GMS/gms.k_clique_count_set_based.soc-pokec-relationships.slice-110.champsimtrace.gz
+Graph/Ligra/ligra_Radii.com-lj.ungraph.gcc_6.3.0_O3.drop_25000M.length_250M.champsimtrace.xz
+Graph/GAP/pr-14.trace.gz
+SPEC17/649.fotonik3d_s-1176B.champsimtrace.xz
+SPEC17/641.leela_s-1052B.champsimtrace.xz
+SPEC17/607.cactuBSSN_s-4004B.champsimtrace.xz
+SPEC17/602.gcc_s-1850B.champsimtrace.xz
+Graph/GAP/bfs-3.trace.gz
+Graph/GAP/bc-0.trace.gz

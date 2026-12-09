@@ -28,6 +28,9 @@ observations about the prefetchers may override it to give the FINAL class:
              still cost time, although ChampSim books them as prefetch misses
   pagecross  a regular step (stream, stride, deltaset) that left the 4 KB page
 
+LLC demand misses caused by fetching instructions rather than data are counted
+separately as "code"; a data prefetcher cannot be expected to cover them.
+
 All thresholds are named constants below and are fixed for every trace.
 """
 import csv
@@ -153,11 +156,23 @@ def classify(path):
     final[crossed[idx]] = FINAL.index("pagecross")
     final[is_late | (llc["inflight"] == 1 + PREFETCH)] = FINAL.index("late")
 
+    # An LLC demand miss with no first-level data event is not a data access.
+    # ChampSim's instruction fetches carry the instruction's own address as the
+    # accessed address, so those are recognised as code (instruction) misses.
+    code = ~matched & ((llc["vaddr"] >> LINE_BITS) == (llc["ip"] >> LINE_BITS))
     result["llc_unmatched"] = int((~matched).sum())
+    result["llc_code"] = int(code.sum())
     for i, name in enumerate(FINAL):
         result[f"llc_{name}"] = int(((final == i) & matched).sum())
     for i, name in enumerate(BASE):
         result[f"llcbase_{name}"] = int(((cls[idx] == i) & matched).sum()) if len(llc) else 0
+
+    # how concentrated the data misses are: instructions needed to cover 50% / 90% of them
+    counts = np.sort(np.unique(llc["ip"][matched], return_counts=True)[1])[::-1]
+    cum = np.cumsum(counts)
+    result["data_miss_ips"] = len(counts)
+    for pct in (50, 90):
+        result[f"ips_for_{pct}pct"] = int(np.searchsorted(cum, cum[-1] * pct / 100) + 1) if len(counts) else 0
     return result
 
 

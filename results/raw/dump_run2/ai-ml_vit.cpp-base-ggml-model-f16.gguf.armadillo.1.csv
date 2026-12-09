@@ -1,0 +1,2 @@
+trace,l1_events,llc_demand_misses,late_prefetches,llc_prefetch_misses,l1_stream,l1_stride,l1_deltaset,l1_reuse,l1_indirect,l1_chase,l1_cold,llc_unmatched,llc_late,llc_pagecross,llc_stream,llc_stride,llc_deltaset,llc_reuse,llc_indirect,llc_chase,llc_cold,llcbase_stream,llcbase_stride,llcbase_deltaset,llcbase_reuse,llcbase_indirect,llcbase_chase,llcbase_cold
+ai-ml_vit.cpp-base-ggml-model-f16.gguf.armadillo.1,11305915,114619,384048,583815,3301375,590457,5314645,2091841,5087,1423,1087,87,384048,22712,47318,3358,36178,2605,1151,202,1008,320225,23496,137748,13237,2301,554,1019

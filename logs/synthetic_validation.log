@@ -1,0 +1,8 @@
+synth_chase                        llc=  425474 late=      0 chase 99%  indirect 1%  stride 0%
+synth_cold                         llc=  425577 late=      3 cold 98%  chase 2%  indirect 0%
+synth_deltaset                     llc=  336747 late=  45694 deltaset 78%  late 12%  pagecross 10%
+synth_indirect                     llc=  374323 late=   1587 indirect 84%  chase 15%  late 0%
+synth_pagecross                    llc=  428579 late=      0 pagecross 100%  stride 0%  stream 0%
+synth_reuse                        llc=  363932 late=      0 reuse 87%  indirect 11%  chase 2%
+synth_stream                       llc=  146969 late= 123971 stream 52%  late 46%  pagecross 2%
+synth_stride                       llc=  269986 late=  59042 stride 72%  late 18%  pagecross 10%
