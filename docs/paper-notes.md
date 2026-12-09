@@ -66,6 +66,10 @@ Check every number against the paper before quoting it.
   memory-intensive SPEC CPU2017 and GAP; gain on GAP is small (about 1.9%).
 - **Weak spots it admits.** Many interleaved striding IPs (CactuBSSN) overflow
   its tables; chaotic IPs in graph workloads are simply not prefetched.
+- **Caution.** The DPC-4 infrastructure page says the baseline uses the Berti
+  version submitted to DPC-3, not the MICRO 2022 version. Table sizes and
+  thresholds in the simulator may differ from this paper; check the source in
+  `prefetcher/berti/` before quoting numbers.
 - **Use for P04.** Explains which misses should already be gone (per-IP regular
   deltas) and which survive: irregular IPs, table-capacity cases, and cases
   where the STLB drops the request.

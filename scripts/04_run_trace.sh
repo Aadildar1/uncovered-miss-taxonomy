@@ -18,7 +18,7 @@ WARMUP=${WARMUP:-50000000}
 SIM=${SIM:-200000000}
 KEEP_TRACE=${KEEP_TRACE:-0}
 
-name=$(basename "$TRACE" .champsimtrace.xz)
+name=$(basename "$TRACE" | sed -E 's/\.(champsimtrace|champsim|trace)\.(xz|gz)$//')
 suite=$(dirname "$TRACE" | tr '/' '_')
 config=$(basename "$BIN")
 mkdir -p "$OUT" "$TRACE_DIR/$(dirname "$TRACE")"

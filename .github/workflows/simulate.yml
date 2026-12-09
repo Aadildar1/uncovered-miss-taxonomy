@@ -94,7 +94,7 @@ jobs:
         run: |
           chmod +x bin/*
           BIN="bin/${{ needs.build.outputs.binary }}" OUT=results/raw bash scripts/04_run_trace.sh
-          echo "ARTIFACT=$(basename "$TRACE" .champsimtrace.xz)" >> "$GITHUB_ENV"
+          echo "ARTIFACT=$(echo "$TRACE" | sed -E 's/\.(champsimtrace|champsim|trace)\.(xz|gz)$//' | tr '/' '_')" >> "$GITHUB_ENV"
 
       - uses: actions/upload-artifact@v7
         with:
