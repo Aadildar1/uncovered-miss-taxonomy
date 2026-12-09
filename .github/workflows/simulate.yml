@@ -101,3 +101,44 @@ jobs:
           name: out-${{ env.ARTIFACT }}
           path: results/raw/
           retention-days: 30
+
+  # Gathers every job's output and commits it to the `sim-results` branch, so
+  # the raw outputs are versioned and can be fetched with plain git.
+  collect:
+    needs: [build, run]
+    if: always() && needs.build.result == 'success'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: out-*
+          path: incoming
+          merge-multiple: true
+
+      - name: Commit outputs to the sim-results branch
+        env:
+          RUN_DIR: runs/${{ github.run_number }}
+        run: |
+          git clone --quiet "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" repo
+          cd repo
+          git checkout --quiet sim-results 2>/dev/null || { git checkout --quiet --orphan sim-results; git rm -rfq . ; }
+          mkdir -p "$RUN_DIR"
+          cp ../incoming/*.txt "$RUN_DIR"/
+          {
+            echo "run_number: ${{ github.run_number }}"
+            echo "run_id: ${{ github.run_id }}"
+            echo "workflow_commit: ${{ github.sha }}"
+            echo "champsim_commit: $CHAMPSIM_COMMIT"
+            echo "config: ${{ inputs.config }}"
+            echo "trace_list: ${{ inputs.trace_list }}"
+            echo "warmup: ${{ inputs.warmup }}"
+            echo "sim: ${{ inputs.sim }}"
+            echo "outputs: $(ls "$RUN_DIR"/*.txt | wc -l)"
+          } > "$RUN_DIR/RUN_INFO.txt"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$RUN_DIR"
+          git commit --quiet -m "Simulation outputs for run ${{ github.run_number }}"
+          git push --quiet origin sim-results
