@@ -1,7 +1,8 @@
 # Trace selection rule
 
-Status: **draft, not yet agreed by the team.** No study run has been made with
-this list. Once the team agrees, tag the commit and do not change the list.
+Status: **fixed on 2026-12-09**, before any study run. The list is frozen at git
+tag `trace-list-v1`. It may change only through the replacement rule in step 7,
+and every replacement must be recorded in the progress log.
 
 ## Why a rule is needed
 
