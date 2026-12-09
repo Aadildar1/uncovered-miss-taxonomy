@@ -1,0 +1,103 @@
+name: simulate
+
+# Builds ChampSim once at the pinned commit, then runs one job per trace.
+# Each job downloads its own trace, simulates it and uploads only the text
+# output, so no trace is ever stored in the repository.
+
+on:
+  workflow_dispatch:
+    inputs:
+      trace_list:
+        description: File with one trace path per line (from configs/dpc4_manifest.txt)
+        default: configs/traces_smoke.txt
+      config:
+        description: ChampSim configuration inside the ChampSim repo
+        default: dpc4/1C.fullBW.baseline.json
+      warmup:
+        description: Warm-up instructions
+        default: "50000000"
+      sim:
+        description: Simulated instructions
+        default: "200000000"
+
+env:
+  CHAMPSIM_URL: https://github.com/CMU-SAFARI/ChampSim
+  CHAMPSIM_COMMIT: 6513c5c45212ca677a9f046a51f278a70b0360f0
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.list.outputs.matrix }}
+      binary: ${{ steps.build.outputs.binary }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Turn the trace list into a job matrix
+        id: list
+        run: |
+          grep -v '^\s*#' "${{ inputs.trace_list }}" | grep -v '^\s*$' \
+            | python3 -c 'import sys,json; print("matrix=" + json.dumps([l.strip() for l in sys.stdin]))' \
+            >> "$GITHUB_OUTPUT"
+
+      - name: Fetch ChampSim at the pinned commit
+        run: |
+          git clone "$CHAMPSIM_URL" ChampSim
+          git -C ChampSim checkout --quiet "$CHAMPSIM_COMMIT"
+          git -C ChampSim submodule update --init
+
+      - name: Cache compiled dependencies
+        uses: actions/cache@v4
+        with:
+          path: ChampSim/vcpkg_installed
+          key: vcpkg-${{ runner.os }}-${{ env.CHAMPSIM_COMMIT }}
+
+      - name: Build
+        id: build
+        working-directory: ChampSim
+        run: |
+          vcpkg/bootstrap-vcpkg.sh -disableMetrics
+          vcpkg/vcpkg install
+          ./config.sh "${{ inputs.config }}"
+          make -j"$(nproc)"
+          echo "binary=$(ls bin | head -1)" >> "$GITHUB_OUTPUT"
+          g++ --version | head -1
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: champsim-binary
+          path: ChampSim/bin/
+          retention-days: 7
+
+  run:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        trace: ${{ fromJson(needs.build.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: champsim-binary
+          path: bin
+
+      - name: Simulate
+        env:
+          TRACE: ${{ matrix.trace }}
+          WARMUP: ${{ inputs.warmup }}
+          SIM: ${{ inputs.sim }}
+        run: |
+          chmod +x bin/*
+          BIN="bin/${{ needs.build.outputs.binary }}" OUT=results/raw bash scripts/04_run_trace.sh
+          echo "ARTIFACT=$(basename "$TRACE" .champsimtrace.xz)" >> "$GITHUB_ENV"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: out-${{ env.ARTIFACT }}
+          path: results/raw/
+          retention-days: 30

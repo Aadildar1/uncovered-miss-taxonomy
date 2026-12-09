@@ -1,0 +1,5 @@
+# Pipeline test only. These two traces were chosen because they are the
+# smallest files in their suites, NOT for their behaviour. They are not part
+# of the study's trace list.
+SPEC17/654.roms_s-1021B.champsimtrace.xz
+Graph/Ligra/ligra_PageRankDelta.com-lj.ungraph.gcc_6.3.0_O3.drop_6000M.length_250M.champsimtrace.xz
