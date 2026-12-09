@@ -1,0 +1,9 @@
+run_number: 4
+run_id: 48336092656
+workflow_commit: 8b155c5693f1e11bafef970c7ba7420d6bc2ee25
+champsim_commit: 6513c5c45212ca677a9f046a51f278a70b0360f0
+config: dpc4/1C.fullBW.baseline.json
+trace_list: configs/traces_study.txt
+warmup: 50000000
+sim: 200000000
+outputs: 33
