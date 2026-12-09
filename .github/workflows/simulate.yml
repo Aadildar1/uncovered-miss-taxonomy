@@ -31,7 +31,7 @@ jobs:
       matrix: ${{ steps.list.outputs.matrix }}
       binary: ${{ steps.build.outputs.binary }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Turn the trace list into a job matrix
         id: list
@@ -47,7 +47,7 @@ jobs:
           git -C ChampSim submodule update --init
 
       - name: Cache compiled dependencies
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ChampSim/vcpkg_installed
           key: vcpkg-${{ runner.os }}-${{ env.CHAMPSIM_COMMIT }}
@@ -63,7 +63,7 @@ jobs:
           echo "binary=$(ls bin | head -1)" >> "$GITHUB_OUTPUT"
           g++ --version | head -1
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: champsim-binary
           path: ChampSim/bin/
@@ -79,9 +79,9 @@ jobs:
       matrix:
         trace: ${{ fromJson(needs.build.outputs.matrix) }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: champsim-binary
           path: bin
@@ -96,7 +96,7 @@ jobs:
           BIN="bin/${{ needs.build.outputs.binary }}" OUT=results/raw bash scripts/04_run_trace.sh
           echo "ARTIFACT=$(basename "$TRACE" .champsimtrace.xz)" >> "$GITHUB_ENV"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: out-${{ env.ARTIFACT }}
           path: results/raw/
@@ -111,7 +111,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: out-*
           path: incoming
