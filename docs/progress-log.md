@@ -1,0 +1,18 @@
+# Progress log
+
+A dated record of what was done, the evidence it produced, and the concept
+behind it. Raw outputs are in `logs/`; images for the report are in `evidence/`.
+
+## 2026-12-09
+
+| # | What was done | Evidence | Concept |
+|---|---|---|---|
+| 1 | Checked the laptop: Ryzen 5 5500U (6 cores / 12 threads), 7.3 GB RAM, about 51 GB free disk, Docker 29.10.1 | this table | ChampSim needs Linux; a container gives Linux without installing anything on Windows |
+| 2 | Located and read the six P04 papers | `docs/paper-notes.md` | The literature defines the miss classes and shows the gap (no rule-based taxonomy on DPC-4 traces) |
+| 3 | Created this repository and its folder layout | git history | One repository holds code, configs, logs and results so the work can be re-run |
+| 4 | Built the Docker image `p04-champsim:1` (Ubuntu 24.04, g++, make, cmake, git, python3) | `docker/Dockerfile` | A Dockerfile is a recipe: anyone can rebuild the same environment |
+| 5 | Cloned ChampSim (CMU-SAFARI fork used by DPC-4) at commit `6513c5c4` and built its dependencies | `logs/build_01_fetch_and_deps.log`, `evidence/01_champsim_commit_pinned.png` | Pinning one commit means every result can be traced to exact simulator code |
+| 6 | Configured and compiled the DPC-4 single-core full-bandwidth baseline: Berti at L1D, Pythia at L2, no LLC prefetcher, DRRIP replacement, 4800 MTPS | `logs/build_02_compile_baseline.log`, `evidence/02_baseline_config_and_build.png` | The JSON file describes the simulated machine; `config.sh` turns it into build rules and `make` compiles one binary per configuration |
+| 7 | Saved the DPC-4 trace manifest and measured trace sizes per suite | `configs/dpc4_manifest.txt` | Trace sizes decide how many traces fit on disk, so the subset must be planned before downloading |
+| 8 | Smoke test: ran `654.roms_s-1021B` for 5M warm-up + 20M simulated instructions. IPC 2.32, 1208 LLC misses, 137 s wall time. Not a result: the window is short and this trace has very few LLC misses | `logs/smoke_01_roms_20M.log`, `evidence/03_first_trace_run.png` | Warm-up fills caches and trains predictors without counting statistics; the simulation phase is what gets measured |
+| 9 | Wrote down where every downloaded item lives and how to remove it | `docs/CLEANUP.md` | Simulator and traces sit in one Docker volume, outside OneDrive and outside git |

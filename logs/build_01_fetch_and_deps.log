@@ -1,0 +1,268 @@
+== date: 2026-12-09T14:10:57Z
+== compiler: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+== os: Ubuntu 24.04.5 LTS
+Cloning into 'ChampSim'...
+== ChampSim commit: 6513c5c45212ca677a9f046a51f278a70b0360f0
+== commit date:     2025-12-15T18:06:26+01:00
+== commit subject:  Hotfix: initialization of BRRIP counter
+Submodule 'vcpkg' (https://github.com/Microsoft/vcpkg.git) registered for path 'vcpkg'
+Cloning into '/sim/ChampSim/vcpkg'...
+Submodule path 'vcpkg': checked out '1de2026f28ead93ff1773e6e680387643e914ea1'
+Downloading vcpkg-glibc...
+vcpkg package management program version 2024-07-10-d2dfc73769081bdd9b782d08d27794780b7a99b9
+
+See LICENSE.txt for license information.
+A suitable version of cmake was not found (required v3.29.2).
+Downloading https://github.com/Kitware/CMake/releases/download/v3.29.2/cmake-3.29.2-linux-x86_64.tar.gz
+Extracting cmake...
+Detecting compiler hash for triplet x64-linux...
+Compiler found: /usr/bin/c++
+The following packages will be built and installed:
+    bzip2[core,tool]:x64-linux@1.0.8#5
+    catch2:x64-linux@3.6.0
+    cli11:x64-linux@2.4.2
+    fmt:x64-linux@10.2.1#2
+    liblzma:x64-linux@5.6.2
+    nlohmann-json:x64-linux@3.11.3#1
+  * vcpkg-cmake:x64-linux@2024-04-23
+  * vcpkg-cmake-config:x64-linux@2024-05-23
+    zlib:x64-linux@1.3.1
+Additional packages (*) will be modified to complete this operation.
+Restored 0 package(s) from /root/.cache/vcpkg/archives in 45.9 us. Use --debug to see more details.
+Installing 1/9 vcpkg-cmake:x64-linux@2024-04-23...
+Building vcpkg-cmake:x64-linux@2024-04-23...
+-- Installing: /sim/ChampSim/vcpkg/packages/vcpkg-cmake_x64-linux/share/vcpkg-cmake/vcpkg_cmake_configure.cmake
+-- Installing: /sim/ChampSim/vcpkg/packages/vcpkg-cmake_x64-linux/share/vcpkg-cmake/vcpkg_cmake_build.cmake
+-- Installing: /sim/ChampSim/vcpkg/packages/vcpkg-cmake_x64-linux/share/vcpkg-cmake/vcpkg_cmake_install.cmake
+-- Installing: /sim/ChampSim/vcpkg/packages/vcpkg-cmake_x64-linux/share/vcpkg-cmake/vcpkg-port-config.cmake
+-- Installing: /sim/ChampSim/vcpkg/packages/vcpkg-cmake_x64-linux/share/vcpkg-cmake/copyright
+-- Performing post-build validation
+Stored binaries in 1 destinations in 17.2 ms.
+Elapsed time to handle vcpkg-cmake:x64-linux: 61.7 ms
+vcpkg-cmake:x64-linux package ABI: 6fea3c50638da706a7cfd9171a56420b9c074c3338f2c4e3209b7f2dd59315fb
+Installing 2/9 bzip2[core,tool]:x64-linux@1.0.8#5...
+Building bzip2[core,tool]:x64-linux@1.0.8#5...
+-- Downloading https://sourceware.org/pub/bzip2/bzip2-1.0.8.tar.gz -> bzip2-1.0.8.tar.gz...
+-- Extracting source /sim/ChampSim/vcpkg/downloads/bzip2-1.0.8.tar.gz
+-- Applying patch fix-import-export-macros.patch
+-- Using source at /sim/ChampSim/vcpkg/buildtrees/bzip2/src/bzip2-1-336d4794a3.clean
+-- Found external ninja('1.11.1').
+-- Configuring x64-linux
+-- Building x64-linux-dbg
+-- Building x64-linux-rel
+-- Fixing pkgconfig file: /sim/ChampSim/vcpkg/packages/bzip2_x64-linux/lib/pkgconfig/bzip2.pc
+-- Fixing pkgconfig file: /sim/ChampSim/vcpkg/packages/bzip2_x64-linux/debug/lib/pkgconfig/bzip2.pc
+-- Installing: /sim/ChampSim/vcpkg/packages/bzip2_x64-linux/share/bzip2/copyright
+-- Downloading https://github.com/NixOS/patchelf/releases/download/0.14.5/patchelf-0.14.5-x86_64.tar.gz -> patchelf-0.14.5-x86_64.tar.gz...
+-- Adjusted RPATH of '/sim/ChampSim/vcpkg/packages/bzip2_x64-linux/tools/bzip2/bzip2' (From '' -> To '$ORIGIN:$ORIGIN/../../lib')
+-- Adjusted RPATH of '/sim/ChampSim/vcpkg/packages/bzip2_x64-linux/tools/bzip2/bzip2recover' (From '' -> To '$ORIGIN:$ORIGIN/../../lib')
+-- Performing post-build validation
+Stored binaries in 1 destinations in 37.3 ms.
+Elapsed time to handle bzip2:x64-linux: 12 s
+bzip2:x64-linux package ABI: b4a29b76b9b24636cfeb20b49ff7f01986ec640726b33ec6aad0a1d04a8aa021
+Installing 3/9 vcpkg-cmake-config:x64-linux@2024-05-23...
+Building vcpkg-cmake-config:x64-linux@2024-05-23...
+-- Installing: /sim/ChampSim/vcpkg/packages/vcpkg-cmake-config_x64-linux/share/vcpkg-cmake-config/vcpkg_cmake_config_fixup.cmake
+-- Installing: /sim/ChampSim/vcpkg/packages/vcpkg-cmake-config_x64-linux/share/vcpkg-cmake-config/vcpkg-port-config.cmake
+-- Installing: /sim/ChampSim/vcpkg/packages/vcpkg-cmake-config_x64-linux/share/vcpkg-cmake-config/copyright
+-- Skipping post-build validation due to VCPKG_POLICY_EMPTY_PACKAGE
+Stored binaries in 1 destinations in 7.07 ms.
+Elapsed time to handle vcpkg-cmake-config:x64-linux: 43.9 ms
+vcpkg-cmake-config:x64-linux package ABI: ac6edadc4bd6ed238d3e5ed32e43f7c38f1124f10e1d105c9cf32c9b6ec991a2
+Installing 4/9 catch2:x64-linux@3.6.0...
+Building catch2:x64-linux@3.6.0...
+-- Downloading https://github.com/catchorg/Catch2/archive/v3.6.0.tar.gz -> catchorg-Catch2-v3.6.0.tar.gz...
+-- Extracting source /sim/ChampSim/vcpkg/downloads/catchorg-Catch2-v3.6.0.tar.gz
+-- Applying patch fix-install-path.patch
+-- Using source at /sim/ChampSim/vcpkg/buildtrees/catch2/src/v3.6.0-67626b634e.clean
+-- Found external ninja('1.11.1').
+-- Configuring x64-linux
+-- Building x64-linux-dbg
+-- Building x64-linux-rel
+-- Fixing pkgconfig file: /sim/ChampSim/vcpkg/packages/catch2_x64-linux/lib/pkgconfig/catch2-with-main.pc
+-- Fixing pkgconfig file: /sim/ChampSim/vcpkg/packages/catch2_x64-linux/lib/pkgconfig/catch2.pc
+-- Fixing pkgconfig file: /sim/ChampSim/vcpkg/packages/catch2_x64-linux/debug/lib/pkgconfig/catch2-with-main.pc
+-- Fixing pkgconfig file: /sim/ChampSim/vcpkg/packages/catch2_x64-linux/debug/lib/pkgconfig/catch2.pc
+-- Installing: /sim/ChampSim/vcpkg/packages/catch2_x64-linux/share/catch2/copyright
+-- Performing post-build validation
+Stored binaries in 1 destinations in 1.4 s.
+Elapsed time to handle catch2:x64-linux: 41 s
+catch2:x64-linux package ABI: ad766493e4fb9964430c56844b1fb1b845bacfe5f9bb13c2d916c8cc46f9579f
+Installing 5/9 cli11:x64-linux@2.4.2...
+Building cli11:x64-linux@2.4.2...
+-- Downloading https://github.com/CLIUtils/CLI11/archive/v2.4.2.tar.gz -> CLIUtils-CLI11-v2.4.2.tar.gz...
+-- Extracting source /sim/ChampSim/vcpkg/downloads/CLIUtils-CLI11-v2.4.2.tar.gz
+-- Applying patch revert-1012-pkgconfig.diff
+-- Using source at /sim/ChampSim/vcpkg/buildtrees/cli11/src/v2.4.2-64dc5db4f1.clean
+-- Found external ninja('1.11.1').
+-- Configuring x64-linux
+-- Building x64-linux-dbg
+-- Building x64-linux-rel
+-- Fixing pkgconfig file: /sim/ChampSim/vcpkg/packages/cli11_x64-linux/lib/pkgconfig/CLI11.pc
+-- Fixing pkgconfig file: /sim/ChampSim/vcpkg/packages/cli11_x64-linux/debug/lib/pkgconfig/CLI11.pc
+-- Installing: /sim/ChampSim/vcpkg/packages/cli11_x64-linux/share/cli11/copyright
+-- Performing post-build validation
+Stored binaries in 1 destinations in 249 ms.
+Elapsed time to handle cli11:x64-linux: 22 s
+cli11:x64-linux package ABI: 1a2210ad13074e7071109638540020de06c353129d48c8b0dfc3b6721ff7cef1
+Installing 6/9 fmt:x64-linux@10.2.1#2...
+Building fmt:x64-linux@10.2.1#2...
+-- Downloading https://github.com/fmtlib/fmt/archive/10.2.1.tar.gz -> fmtlib-fmt-10.2.1.tar.gz...
+-- Extracting source /sim/ChampSim/vcpkg/downloads/fmtlib-fmt-10.2.1.tar.gz
+-- Applying patch fix-visibility.patch
+-- Applying patch fix-write-batch.patch
+-- Using source at /sim/ChampSim/vcpkg/buildtrees/fmt/src/10.2.1-a991065f88.clean
+-- Found external ninja('1.11.1').
+-- Configuring x64-linux
+-- Building x64-linux-dbg
+-- Building x64-linux-rel
+-- Fixing pkgconfig file: /sim/ChampSim/vcpkg/packages/fmt_x64-linux/lib/pkgconfig/fmt.pc
+-- Fixing pkgconfig file: /sim/ChampSim/vcpkg/packages/fmt_x64-linux/debug/lib/pkgconfig/fmt.pc
+-- Installing: /sim/ChampSim/vcpkg/packages/fmt_x64-linux/share/fmt/usage
+-- Installing: /sim/ChampSim/vcpkg/packages/fmt_x64-linux/share/fmt/copyright
+-- Performing post-build validation
+Stored binaries in 1 destinations in 117 ms.
+Elapsed time to handle fmt:x64-linux: 14 s
+fmt:x64-linux package ABI: 78bb7702acacb4964422b221db821183c6bc79852e52646b77364bcfd746581e
+Installing 7/9 liblzma:x64-linux@5.6.2...
+Building liblzma:x64-linux@5.6.2...
+-- Downloading https://github.com/tukaani-project/xz/archive/v5.6.2.tar.gz -> tukaani-project-xz-v5.6.2.tar.gz...
+-- Extracting source /sim/ChampSim/vcpkg/downloads/tukaani-project-xz-v5.6.2.tar.gz
+-- Applying patch win_output_name.patch
+-- Applying patch build-tools.patch
+-- Using source at /sim/ChampSim/vcpkg/buildtrees/liblzma/src/v5.6.2-7484848813.clean
+-- Found external ninja('1.11.1').
+-- Configuring x64-linux
+-- Building x64-linux-dbg
+-- Building x64-linux-rel
+-- Fixing pkgconfig file: /sim/ChampSim/vcpkg/packages/liblzma_x64-linux/lib/pkgconfig/liblzma.pc
+-- Fixing pkgconfig file: /sim/ChampSim/vcpkg/packages/liblzma_x64-linux/debug/lib/pkgconfig/liblzma.pc
+-- Installing: /sim/ChampSim/vcpkg/packages/liblzma_x64-linux/share/liblzma/copyright
+-- Performing post-build validation
+Stored binaries in 1 destinations in 116 ms.
+Elapsed time to handle liblzma:x64-linux: 13 s
+liblzma:x64-linux package ABI: ae94ab8bd8f0b78f028f5f2d312cfdd67cf2ce9aa47d55042b8eef0248c441ec
+Installing 8/9 nlohmann-json:x64-linux@3.11.3#1...
+Building nlohmann-json:x64-linux@3.11.3#1...
+-- Downloading https://github.com/nlohmann/json/archive/v3.11.3.tar.gz -> nlohmann-json-v3.11.3.tar.gz...
+-- Extracting source /sim/ChampSim/vcpkg/downloads/nlohmann-json-v3.11.3.tar.gz
+-- Using source at /sim/ChampSim/vcpkg/buildtrees/nlohmann-json/src/v3.11.3-434e7fbc3e.clean
+-- Found external ninja('1.11.1').
+-- Configuring x64-linux
+-- Building x64-linux-dbg
+-- Building x64-linux-rel
+-- Fixing pkgconfig file: /sim/ChampSim/vcpkg/packages/nlohmann-json_x64-linux/share/pkgconfig/nlohmann_json.pc
+-- Fixing pkgconfig file: /sim/ChampSim/vcpkg/packages/nlohmann-json_x64-linux/debug/share/pkgconfig/nlohmann_json.pc
+-- Installing: /sim/ChampSim/vcpkg/packages/nlohmann-json_x64-linux/share/nlohmann-json/copyright
+-- Performing post-build validation
+Stored binaries in 1 destinations in 42 ms.
+Elapsed time to handle nlohmann-json:x64-linux: 7.6 s
+nlohmann-json:x64-linux package ABI: bcce8030af7d9f8403db3ddfa57447dec76c09cd829fb67711d8f11c0c5e2f8e
+Installing 9/9 zlib:x64-linux@1.3.1...
+Building zlib:x64-linux@1.3.1...
+-- Downloading https://github.com/madler/zlib/archive/v1.3.1.tar.gz -> madler-zlib-v1.3.1.tar.gz...
+-- Extracting source /sim/ChampSim/vcpkg/downloads/madler-zlib-v1.3.1.tar.gz
+-- Applying patch 0001-Prevent-invalid-inclusions-when-HAVE_-is-set-to-0.patch
+-- Applying patch 0002-build-static-or-shared-not-both.patch
+-- Applying patch 0003-android-and-mingw-fixes.patch
+-- Using source at /sim/ChampSim/vcpkg/buildtrees/zlib/src/v1.3.1-2e5db616bf.clean
+-- Found external ninja('1.11.1').
+-- Configuring x64-linux
+-- Building x64-linux-dbg
+-- Building x64-linux-rel
+-- Installing: /sim/ChampSim/vcpkg/packages/zlib_x64-linux/share/zlib/vcpkg-cmake-wrapper.cmake
+-- Fixing pkgconfig file: /sim/ChampSim/vcpkg/packages/zlib_x64-linux/lib/pkgconfig/zlib.pc
+-- Fixing pkgconfig file: /sim/ChampSim/vcpkg/packages/zlib_x64-linux/debug/lib/pkgconfig/zlib.pc
+-- Installing: /sim/ChampSim/vcpkg/packages/zlib_x64-linux/share/zlib/copyright
+-- Performing post-build validation
+Stored binaries in 1 destinations in 52.8 ms.
+Elapsed time to handle zlib:x64-linux: 4.2 s
+zlib:x64-linux package ABI: ead13eb0c19f7337320a923a4cf84d13a1b18d905e4a2163dec12347b358dd56
+Total install time: 1.9 min
+The package bzip2 is compatible with built-in CMake targets:
+
+    find_package(BZip2 REQUIRED)
+    target_link_libraries(main PRIVATE BZip2::BZip2)
+
+catch2 provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(Catch2 CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE Catch2::Catch2 Catch2::Catch2WithMain)
+
+catch2 provides pkg-config modules:
+
+  # A modern, C++-native test framework for C++14 and above (links in default main)
+  catch2-with-main
+
+  # A modern, C++-native, test framework for C++14 and above
+  catch2
+
+cli11 provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(CLI11 CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE CLI11::CLI11)
+
+cli11 provides pkg-config modules:
+
+  # C++ command line parser
+  CLI11
+
+The package fmt provides CMake targets:
+
+    find_package(fmt CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE fmt::fmt)
+
+    # Or use the header-only version
+    find_package(fmt CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE fmt::fmt-header-only)
+
+liblzma is compatible with built-in CMake targets:
+
+    find_package(LibLZMA REQUIRED)
+    target_link_libraries(main PRIVATE LibLZMA::LibLZMA)
+
+liblzma provides CMake targets:
+
+    find_package(liblzma CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE liblzma::liblzma)
+
+The package nlohmann-json provides CMake targets:
+
+    find_package(nlohmann_json CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE nlohmann_json::nlohmann_json)
+
+The package nlohmann-json can be configured to not provide implicit conversions via a custom triplet file:
+
+    set(nlohmann-json_IMPLICIT_CONVERSIONS OFF)
+
+For more information, see the docs here:
+    
+    https://json.nlohmann.me/api/macros/json_use_implicit_conversions/
+
+The package zlib is compatible with built-in CMake targets:
+
+    find_package(ZLIB REQUIRED)
+    target_link_libraries(main PRIVATE ZLIB::ZLIB)
+
+== JSON configuration files in the repository:
+./champsim_config.json
+./dpc4/1C.fullBW.baseline.json
+./dpc4/1C.fullBW.nopref.json
+./dpc4/1C.limitBW.baseline.json
+./dpc4/1C.limitBW.nopref.json
+./dpc4/4C.baseline.json
+./dpc4/4C.nopref.json
+./vcpkg.json
+== prefetcher modules:
+berti
+ip_stride
+ipcp
+next_line
+no
+pythia
+sms
+spp_dev
+va_ampm_lite
+== STEP 1 DONE
