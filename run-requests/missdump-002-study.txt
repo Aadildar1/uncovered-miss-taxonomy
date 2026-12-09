@@ -1,0 +1,2 @@
+# Miss-dump run on the fixed study trace list (tag trace-list-v1)
+configs/traces_study.txt
