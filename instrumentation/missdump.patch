@@ -1,0 +1,165 @@
+diff --git a/inc/p04_missdump.h b/inc/p04_missdump.h
+new file mode 100755
+index 0000000..b4de996
+--- /dev/null
++++ b/inc/p04_missdump.h
+@@ -0,0 +1,117 @@
++// P04 miss dump: records the misses, and the demand hits on prefetched lines,
++// of selected caches (the first-level data cache and the LLC by default).
++//
++// It only observes. It never changes a packet, a queue or a statistic, so the
++// simulated machine behaves exactly as without it. Logging is off unless the
++// environment variable P04_DUMP names an output file.
++//
++//   P04_DUMP=/path/out.bin.gz    output file (gzip-compressed binary records)
++//   P04_DUMP_CACHE=cpu0_L1D,LLC  comma-separated cache names (this is the default)
++//
++// One 48-byte little-endian record per event:
++//   u64 cycle      simulated cycle of the event
++//   u64 instr_id   id of the instruction that caused it (0 for prefetches)
++//   u64 ip         instruction pointer of the load/store (0 for prefetches)
++//   u64 vaddr      virtual address  (0 when the request carries none)
++//   u64 paddr      physical address
++//   u8  type       0 LOAD, 1 RFO, 2 PREFETCH, 3 WRITE, 4 TRANSLATION
++//   u8  inflight   misses only: 0 = new miss; otherwise 1 + type of the request
++//                  already in flight for this block (3 = a prefetch was on its way)
++//   u8  warmup     1 during warm-up, 0 during the measured phase
++//   u8  cpu
++//   u8  cache      position of the cache in P04_DUMP_CACHE (0 = first name)
++//   u8  kind       0 = miss, 1 = hit on a line that a prefetch brought in
++//   u16 reserved
++#ifndef P04_MISSDUMP_H
++#define P04_MISSDUMP_H
++
++#include <algorithm>
++#include <cstdint>
++#include <cstdlib>
++#include <string>
++#include <vector>
++#include <zlib.h>
++
++namespace p04
++{
++struct record {
++  uint64_t cycle;
++  uint64_t instr_id;
++  uint64_t ip;
++  uint64_t vaddr;
++  uint64_t paddr;
++  uint8_t type;
++  uint8_t inflight;
++  uint8_t warmup;
++  uint8_t cpu;
++  uint8_t cache;
++  uint8_t kind;
++  uint16_t reserved;
++};
++static_assert(sizeof(record) == 48, "record layout must stay 48 bytes");
++
++struct sink {
++  gzFile file = nullptr;
++  std::vector<std::string> cache_names{"cpu0_L1D", "LLC"};
++  bool enabled = false;
++
++  sink()
++  {
++    const char* path = std::getenv("P04_DUMP");
++    if (path == nullptr || *path == 0)
++      return;
++    const char* names = std::getenv("P04_DUMP_CACHE");
++    if (names != nullptr && *names != 0) {
++      cache_names.clear();
++      const std::string all{names};
++      std::size_t start = 0;
++      while (start <= all.size()) {
++        const std::size_t end = std::min(all.find(',', start), all.size());
++        cache_names.push_back(all.substr(start, end - start));
++        start = end + 1;
++      }
++    }
++    file = gzopen(path, "wb1");
++    enabled = (file != nullptr);
++  }
++  ~sink()
++  {
++    if (file != nullptr)
++      gzclose(file);
++  }
++};
++
++inline sink& the_sink()
++{
++  static sink s;
++  return s;
++}
++
++inline void log_event(const std::string& cache, unsigned kind, uint64_t cycle, uint64_t instr_id, uint64_t ip, uint64_t vaddr, uint64_t paddr,
++                      unsigned type, unsigned inflight, bool warmup, unsigned cpu)
++{
++  sink& s = the_sink();
++  if (!s.enabled)
++    return;
++  std::size_t idx = 0;
++  while (idx < s.cache_names.size() && s.cache_names[idx] != cache)
++    ++idx;
++  if (idx == s.cache_names.size())
++    return;
++  record r{};
++  r.cycle = cycle;
++  r.instr_id = instr_id;
++  r.ip = ip;
++  r.vaddr = vaddr;
++  r.paddr = paddr;
++  r.type = static_cast<uint8_t>(type);
++  r.inflight = static_cast<uint8_t>(inflight);
++  r.warmup = warmup ? 1 : 0;
++  r.cpu = static_cast<uint8_t>(cpu);
++  r.cache = static_cast<uint8_t>(idx);
++  r.kind = static_cast<uint8_t>(kind);
++  gzwrite(s.file, &r, sizeof(r));
++}
++} // namespace p04
++
++#endif
+diff --git a/src/cache.cc b/src/cache.cc
+index 976d0c4..26b6f3f 100644
+--- a/src/cache.cc
++++ b/src/cache.cc
+@@ -15,6 +15,7 @@
+  */
+ 
+ #include "cache.h"
++#include "p04_missdump.h"
+ 
+ #include <algorithm>
+ #include <cassert>
+@@ -269,6 +270,10 @@ bool CACHE::try_hit(const tag_lookup_type& handle_pkt)
+   auto way = std::find_if(set_begin, set_end, [matcher = matches_address(handle_pkt.address)](const auto& x) { return x.valid && matcher(x); });
+   const auto hit = (way != set_end);
+   const auto useful_prefetch = (hit && way->prefetch && !handle_pkt.prefetch_from_this);
++  if (useful_prefetch)
++    p04::log_event(NAME, 1, static_cast<uint64_t>(current_time.time_since_epoch() / clock_period), handle_pkt.instr_id,
++                   handle_pkt.ip.to<uint64_t>(), handle_pkt.v_address.to<uint64_t>(), handle_pkt.address.to<uint64_t>(),
++                   champsim::to_underlying(handle_pkt.type), 0U, warmup, handle_pkt.cpu);
+ 
+   if constexpr (champsim::debug_print) {
+     fmt::print("[{}] {} instr_id: {} address: {} v_address: {} data: {} set: {} way: {} ({}) type: {} cycle: {}\n", NAME, __func__, handle_pkt.instr_id,
+@@ -348,6 +353,8 @@ bool CACHE::handle_miss(const tag_lookup_type& handle_pkt)
+   // check mshr
+   auto mshr_entry = std::find_if(std::begin(MSHR), std::end(MSHR), matches_address(handle_pkt.address));
+   bool mshr_full = (MSHR.size() == MSHR_SIZE);
++  // P04: 0 = new miss, else 1 + type of the request already in flight
++  const unsigned p04_inflight = (mshr_entry != MSHR.end()) ? 1U + champsim::to_underlying(mshr_entry->type) : 0U;
+ 
+   if (mshr_entry != MSHR.end()) // miss already inflight
+   {
+@@ -380,6 +387,9 @@ bool CACHE::handle_miss(const tag_lookup_type& handle_pkt)
+     }
+   }
+ 
++  p04::log_event(NAME, 0, static_cast<uint64_t>(current_time.time_since_epoch() / clock_period), handle_pkt.instr_id,
++                 handle_pkt.ip.to<uint64_t>(), handle_pkt.v_address.to<uint64_t>(), handle_pkt.address.to<uint64_t>(),
++                 champsim::to_underlying(handle_pkt.type), p04_inflight, warmup, handle_pkt.cpu);
+   sim_stats.misses.increment(std::pair{handle_pkt.type, handle_pkt.cpu});
+ 
+   return true;
