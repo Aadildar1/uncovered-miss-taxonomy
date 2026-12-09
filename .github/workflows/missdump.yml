@@ -37,7 +37,7 @@ jobs:
         run: |
           LIST="${{ inputs.trace_list }}"
           if [ -z "$LIST" ]; then
-            REQ=$(ls -t run-requests/missdump-*.txt | head -1)
+            REQ=$(ls run-requests/missdump-*.txt | sort | tail -1)
             LIST=$(grep -v '^\s*#' "$REQ" | grep -v '^\s*$' | head -1 | tr -d '\r ')
           fi
           echo "trace_list=$LIST" >> "$GITHUB_OUTPUT"
