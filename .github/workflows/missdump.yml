@@ -1,0 +1,156 @@
+name: missdump
+
+# Builds ChampSim with the P04 miss-dump hook, then for each trace: simulates
+# it, classifies the remaining LLC misses and uploads the per-trace summary.
+# The raw dump is large, so only the summary and ChampSim's own output are kept.
+#
+# Starts when a file under run-requests/ named missdump-*.txt is pushed, or by
+# hand from the Actions tab. A request file holds one line: the trace list path.
+
+on:
+  push:
+    paths:
+      - "run-requests/missdump-*.txt"
+  workflow_dispatch:
+    inputs:
+      trace_list:
+        description: File with one trace path per line
+        default: configs/traces_study.txt
+
+env:
+  CHAMPSIM_URL: https://github.com/CMU-SAFARI/ChampSim
+  CHAMPSIM_COMMIT: 6513c5c45212ca677a9f046a51f278a70b0360f0
+  WARMUP: "50000000"
+  SIM: "200000000"
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.list.outputs.matrix }}
+      trace_list: ${{ steps.list.outputs.trace_list }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Turn the trace list into a job matrix
+        id: list
+        run: |
+          LIST="${{ inputs.trace_list }}"
+          if [ -z "$LIST" ]; then
+            REQ=$(ls -t run-requests/missdump-*.txt | head -1)
+            LIST=$(grep -v '^\s*#' "$REQ" | grep -v '^\s*$' | head -1 | tr -d '\r ')
+          fi
+          echo "trace_list=$LIST" >> "$GITHUB_OUTPUT"
+          grep -v '^\s*#' "$LIST" | grep -v '^\s*$' | tr -d '\r' \
+            | python3 -c 'import sys,json; print("matrix=" + json.dumps([l.strip() for l in sys.stdin]))' \
+            >> "$GITHUB_OUTPUT"
+
+      - name: Fetch ChampSim at the pinned commit
+        run: |
+          git clone "$CHAMPSIM_URL" ChampSim
+          git -C ChampSim checkout --quiet "$CHAMPSIM_COMMIT"
+          git -C ChampSim submodule update --init
+
+      - name: Cache compiled dependencies
+        uses: actions/cache@v6
+        with:
+          path: ChampSim/vcpkg_installed
+          key: vcpkg-${{ runner.os }}-${{ env.CHAMPSIM_COMMIT }}
+
+      - name: Apply the miss-dump hook and build
+        run: |
+          python3 scripts/apply_missdump.py ChampSim
+          git -C ChampSim add -N inc/p04_missdump.h
+          git -C ChampSim diff --stat
+          cd ChampSim
+          vcpkg/bootstrap-vcpkg.sh -disableMetrics
+          vcpkg/vcpkg install
+          ./config.sh "$GITHUB_WORKSPACE/configs/champsim/1C.fullBW.missdump.json"
+          make -j"$(nproc)"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: champsim-missdump-binary
+          path: ChampSim/bin/
+          retention-days: 7
+
+  run:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        trace: ${{ fromJson(needs.build.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: champsim-missdump-binary
+          path: bin
+
+      - name: Simulate with the dump on
+        env:
+          TRACE: ${{ matrix.trace }}
+        run: |
+          sudo apt-get install -y -q python3-numpy > /dev/null
+          chmod +x bin/*
+          STEM=$(echo "$TRACE" | sed -E 's/\.(champsimtrace|champsim|trace)\.(xz|gz)$//' | tr '/' '_')
+          echo "STEM=$STEM" >> "$GITHUB_ENV"
+          mkdir -p /tmp/dump results/dump
+          P04_DUMP="/tmp/dump/$STEM.bin.gz" P04_DUMP_CACHE=cpu0_L1D,cpu0_L2C,LLC \
+            BIN=bin/1C.fullBW.missdump OUT=results/dump bash scripts/04_run_trace.sh
+          ls -l /tmp/dump
+
+      - name: Classify the remaining misses
+        run: |
+          cd analysis
+          python3 classify.py "../results/dump/$STEM.csv" "/tmp/dump/$STEM.bin.gz" \
+            || echo "classification failed for $STEM" | tee "../results/dump/$STEM.FAILED"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dump-${{ env.STEM }}
+          path: results/dump/
+          retention-days: 30
+
+  collect:
+    needs: [build, run]
+    if: always() && needs.build.result == 'success'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: dump-*
+          path: incoming
+          merge-multiple: true
+
+      - name: Commit outputs to the sim-results branch
+        env:
+          RUN_DIR: dumpruns/${{ github.run_number }}
+        run: |
+          git clone --quiet "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" repo
+          cd repo
+          git checkout --quiet sim-results 2>/dev/null || { git checkout --quiet --orphan sim-results; git rm -rfq . ; }
+          mkdir -p "$RUN_DIR"
+          cp ../incoming/* "$RUN_DIR"/
+          {
+            echo "run_number: ${{ github.run_number }}"
+            echo "run_id: ${{ github.run_id }}"
+            echo "workflow_commit: ${{ github.sha }}"
+            echo "champsim_commit: $CHAMPSIM_COMMIT"
+            echo "config: configs/champsim/1C.fullBW.missdump.json"
+            echo "trace_list: ${{ needs.build.outputs.trace_list }}"
+            echo "warmup: $WARMUP"
+            echo "sim: $SIM"
+            echo "files: $(ls "$RUN_DIR" | wc -l)"
+          } > "$RUN_DIR/RUN_INFO.txt"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$RUN_DIR"
+          git commit --quiet -m "Miss-dump outputs for run ${{ github.run_number }}"
+          git push --quiet origin sim-results

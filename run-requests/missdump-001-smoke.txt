@@ -1,0 +1,2 @@
+# Pipeline test of the missdump workflow on the two smoke traces
+configs/traces_smoke.txt
