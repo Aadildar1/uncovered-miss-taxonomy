@@ -9,6 +9,7 @@ name: missdump
 
 on:
   push:
+    branches: [main]
     paths:
       - "run-requests/missdump-*.txt"
   workflow_dispatch:
