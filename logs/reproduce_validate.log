@@ -1,0 +1,34 @@
+sha256:e25a235114a174f793d46a1f71e71c908e053d08a93d0916a58ba983dd80f4bb
+applied miss-dump hook to src/cache.cc
+-rwxr-xr-x 1 root root 27239944 Dec 10 01:34 bin/1C.fullBW.missdump
+synth_stream.champsimtrace.xz: 4200000 instructions
+synth_stride.champsimtrace.xz: 4200000 instructions
+synth_deltaset.champsimtrace.xz: 4200000 instructions
+synth_pagecross.champsimtrace.xz: 4200000 instructions
+synth_indirect.champsimtrace.xz: 4800000 instructions
+synth_chase.champsimtrace.xz: 4200000 instructions
+synth_reuse.champsimtrace.xz: 4200000 instructions
+synth_cold.champsimtrace.xz: 4200000 instructions
+synth_chase                        llc=  425474 late=      0 chase 99%  indirect 1%  stride 0%
+synth_cold                         llc=  425577 late=      3 cold 98%  chase 2%  indirect 0%
+synth_deltaset                     llc=  336747 late=  45694 deltaset 78%  late 12%  pagecross 10%
+synth_indirect                     llc=  374323 late=   1587 indirect 84%  chase 15%  late 0%
+synth_pagecross                    llc=  428579 late=      0 pagecross 100%  stride 0%  stream 0%
+synth_reuse                        llc=  363932 late=      0 reuse 87%  indirect 11%  chase 2%
+synth_stream                       llc=  146969 late= 123971 stream 52%  late 46%  pagecross 2%
+synth_stride                       llc=  269986 late=  59042 stride 72%  late 18%  pagecross 10%
+traces: 29
+train    SPEC17     n=4  late 44%  reuse 39%  pagecross 9%
+train    ai-ml      n=5  late 68%  stride 8%  deltaset 8%
+train    gtrace_v2  n=5  code 28%  reuse 21%  cold 17%
+train    Graph      n=5  reuse 56%  cold 28%  late 7%
+heldout  SPEC17     n=1  late 43%  deltaset 36%  pagecross 16%
+heldout  ai-ml      n=3  late 66%  stride 20%  deltaset 8%
+heldout  gtrace_v2  n=3  code 31%  cold 25%  reuse 19%
+heldout  Graph      n=3  reuse 64%  deltaset 14%  late 9%
+all      SPEC17     n=5  late 44%  reuse 32%  deltaset 10%
+all      ai-ml      n=8  late 67%  stride 13%  deltaset 8%
+all      gtrace_v2  n=8  code 29%  cold 20%  reuse 20%
+all      Graph      n=8  reuse 59%  cold 17%  late 7%
+tables and figures are in results/study/
+exit 0

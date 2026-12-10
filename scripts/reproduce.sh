@@ -30,7 +30,7 @@ build_hooked() {
          git checkout -q -- src/cache.cc
          python3 /work/scripts/apply_missdump.py .
          ./config.sh /work/configs/champsim/1C.fullBW.missdump.json
-         make -j"$(nproc)" > /dev/null
+         make -j4 > /dev/null
          ls -l bin/1C.fullBW.missdump'
 }
 
@@ -68,5 +68,5 @@ esac
 
 EXTRA=""
 [ -d results/raw/local ] && EXTRA="results/raw/local"
-run "python3 analysis/summarize.py results/study results/raw/dump_run2 results/raw/dump_run3 $EXTRA"
+run "python3 analysis/summarize.py results/study results/raw/dump_run4 $EXTRA"
 echo "tables and figures are in results/study/"

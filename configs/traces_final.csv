@@ -1,4 +1,6 @@
 suite,role,order,application,path,size_bytes,status,replaces,llc_load_mpki
+SPEC17,train,1,649.fotonik3d_s,SPEC17/649.fotonik3d_s-1176B.champsimtrace.xz,328712224,replacement,628.pop2_s,0.265
+SPEC17,train,2,602.gcc_s,SPEC17/602.gcc_s-1850B.champsimtrace.xz,704840332,replacement,625.x264_s,0.544
 SPEC17,train,4,620.omnetpp_s,SPEC17/620.omnetpp_s-874B.champsimtrace.xz,802283392,original,,4.519
 SPEC17,train,5,623.xalancbmk_s,SPEC17/623.xalancbmk_s-10B.champsimtrace.xz,585081904,original,,7.646
 SPEC17,heldout,8,603.bwaves_s,SPEC17/603.bwaves_s-891B.champsimtrace.xz,413228556,original,,0.827
@@ -25,3 +27,4 @@ Graph,train,4,sssp,Graph/GAP/sssp-10.trace.gz,559588165,original,,6.069
 Graph,train,5,k_clique_count_set_based,Graph/GMS/gms.k_clique_count_set_based.soc-pokec-relationships.slice-110.champsimtrace.gz,4018607378,original,,0.151
 Graph,heldout,6,Radii,Graph/Ligra/ligra_Radii.com-lj.ungraph.gcc_6.3.0_O3.drop_25000M.length_250M.champsimtrace.xz,121525444,original,,23.337
 Graph,heldout,7,pr,Graph/GAP/pr-14.trace.gz,738407135,original,,16.359
+Graph,heldout,8,bfs,Graph/GAP/bfs-3.trace.gz,548100347,replacement,subgraphiso_vf2_sequential,3.104

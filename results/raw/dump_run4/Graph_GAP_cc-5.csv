@@ -1,0 +1,2 @@
+trace,l1_events,llc_demand_misses,late_prefetches,llc_prefetch_misses,l1_stream,l1_stride,l1_deltaset,l1_reuse,l1_indirect,l1_chase,l1_cold,llc_unmatched,llc_code,llc_late,llc_pagecross,llc_stream,llc_stride,llc_deltaset,llc_reuse,llc_indirect,llc_chase,llc_cold,llcbase_stream,llcbase_stride,llcbase_deltaset,llcbase_reuse,llcbase_indirect,llcbase_chase,llcbase_cold,data_miss_ips,ips_for_50pct,ips_for_90pct
+Graph_GAP_cc-5,15133095,1328829,38504,3346441,880811,148356,122442,13980941,500,1,44,0,0,38504,8138,4038,14027,213,1302221,191,0,1,13506,19095,9433,1325076,221,0,2,7,1,1

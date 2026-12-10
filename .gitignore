@@ -6,3 +6,6 @@ dumps/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+
+# Built report and slides (submission copies; regenerate with report/)
+submission/

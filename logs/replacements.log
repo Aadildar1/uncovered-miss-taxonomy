@@ -1,0 +1,12 @@
+SPEC17 train: 628.pop2_s (MPKI 0.086 < 0.1) -> replaced by 649.fotonik3d_s (MPKI 0.265)
+SPEC17: reserve 641.leela_s skipped (MPKI 0.003 < 0.1)
+SPEC17: reserve 607.cactuBSSN_s skipped (MPKI 0.023 < 0.1)
+SPEC17 train: 625.x264_s (MPKI 0.057 < 0.1) -> replaced by 602.gcc_s (MPKI 0.544)
+SPEC17 train: 648.exchange2_s (MPKI 0.005 < 0.1) -> dropped, no reserve left
+SPEC17 heldout: 638.imagick_s (MPKI 0.000 < 0.1) -> dropped, no reserve left
+SPEC17 heldout: 657.xz_s (MPKI 0.007 < 0.1) -> dropped, no reserve left
+Graph heldout: subgraphiso_vf2_sequential (MPKI 0.000 < 0.1) -> replaced by bfs (MPKI 3.104)
+SPEC17     final: 5 traces (4 train, 1 heldout)
+ai-ml      final: 8 traces (5 train, 3 heldout)
+gtrace_v2  final: 8 traces (5 train, 3 heldout)
+Graph      final: 8 traces (5 train, 3 heldout)

@@ -1,0 +1,9 @@
+run_number: 3
+run_id: 48397519369
+workflow_commit: 2b7f22f7dc0aea9957a3c67e8125ef31f9d2b0f7
+champsim_commit: 6513c5c45212ca677a9f046a51f278a70b0360f0
+config: configs/champsim/1C.fullBW.missdump.json
+trace_list: configs/traces_reserves_run.txt
+warmup: 50000000
+sim: 200000000
+files: 13

@@ -84,6 +84,7 @@ def load(run_dirs):
                 for k in ("data_miss_ips", "ips_for_50pct", "ips_for_90pct"):
                     row[k] = int(r.get(k, 0))
                 rows.append(row)
+    rows.sort(key=lambda r: (SUITES.index(r["suite"]), r["role"] != "train", r["trace"]))   # same order on every system
     return rows
 
 
@@ -100,6 +101,8 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     rows = load(run_dirs)
     rng = np.random.default_rng(SEED)
+    # the catch-all class is shown only if anything fell into it
+    classes = [c for c in CLASSES if c != "other" or any(r["share_other"] > 0 for r in rows)]
 
     with open(out / "per_trace.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]))
@@ -110,7 +113,7 @@ def main():
     for role in ("train", "heldout", "all"):
         for suite in SUITES:
             sel = [r for r in rows if r["suite"] == suite and (role == "all" or r["role"] == role)]
-            for c in CLASSES:
+            for c in classes:
                 mean, lo, hi = boot_ci([r[f"share_{c}"] for r in sel], rng)
                 mpki = float(np.mean([r[f"share_{c}"] * r["remaining_mpki"] for r in sel])) if sel else 0.0
                 summary.append({"role": role, "suite": suite, "class": c, "n_traces": len(sel),
@@ -127,7 +130,7 @@ def main():
     # Figure 1: mean class share per suite (all study traces)
     fig, ax = plt.subplots(figsize=(8, 4.2), dpi=200)
     bottom = np.zeros(len(SUITES))
-    for c in CLASSES:
+    for c in classes:
         vals = np.array([100 * get("all", s, c, "mean_share") for s in SUITES])
         ax.bar([SUITE_LABELS[s] for s in SUITES], vals, bottom=bottom, color=COLORS[c], label=LABELS[c], edgecolor="white", linewidth=0.6)
         bottom += vals
@@ -145,14 +148,14 @@ def main():
     # Figure 2: mean share with 95% CI, one panel per suite
     fig, axes = plt.subplots(1, 4, figsize=(12, 3.8), dpi=200, sharey=True)
     for ax, s in zip(axes, SUITES):
-        m = np.array([100 * get("all", s, c, "mean_share") for c in CLASSES])
-        lo = np.array([100 * get("all", s, c, "ci95_low") for c in CLASSES])
-        hi = np.array([100 * get("all", s, c, "ci95_high") for c in CLASSES])
-        y = np.arange(len(CLASSES))
-        ax.barh(y, m, color=[COLORS[c] for c in CLASSES], edgecolor="white")
+        m = np.array([100 * get("all", s, c, "mean_share") for c in classes])
+        lo = np.array([100 * get("all", s, c, "ci95_low") for c in classes])
+        hi = np.array([100 * get("all", s, c, "ci95_high") for c in classes])
+        y = np.arange(len(classes))
+        ax.barh(y, m, color=[COLORS[c] for c in classes], edgecolor="white")
         ax.errorbar(m, y, xerr=[np.clip(m - lo, 0, None), np.clip(hi - m, 0, None)], fmt="none", ecolor="black", capsize=2, linewidth=0.8)
         ax.set_title(f"{SUITE_LABELS[s]} (n={n[s]})", fontsize=10)
-        ax.set_yticks(y, [LABELS[c] for c in CLASSES], fontsize=8)
+        ax.set_yticks(y, [LABELS[c] for c in classes], fontsize=8)
         ax.invert_yaxis()
         ax.set_xlabel("Share of remaining misses (%)", fontsize=8)
         ax.spines[["top", "right"]].set_visible(False)
@@ -165,11 +168,14 @@ def main():
     order = sorted(rows, key=lambda r: (SUITES.index(r["suite"]), r["role"] != "train", r["application"]))
     fig, ax = plt.subplots(figsize=(12, 4.6), dpi=200)
     bottom = np.zeros(len(order))
-    for c in CLASSES:
+    for c in classes:
         vals = np.array([100 * r[f"share_{c}"] for r in order])
         ax.bar(range(len(order)), vals, bottom=bottom, color=COLORS[c], label=LABELS[c], edgecolor="white", linewidth=0.3)
         bottom += vals
     ax.set_xticks(range(len(order)), [f"{r['application'][:16]}{'*' if r['role'] == 'heldout' else ''}" for r in order], rotation=75, ha="right", fontsize=6.5)
+    for k in range(1, len(order)):
+        if order[k]["suite"] != order[k - 1]["suite"]:
+            ax.axvline(k - 0.5, color="black", linewidth=0.8, linestyle=":")
     ax.set_ylabel("Share of remaining LLC misses (%)")
     ax.set_title("Per-trace class shares (suites left to right: SPEC17, AI-ML, Google, Graph; * = held-out)")
     ax.set_ylim(0, 100)
@@ -182,7 +188,7 @@ def main():
     # Figure 4: opportunity in absolute terms (misses per 1000 instructions)
     fig, ax = plt.subplots(figsize=(8, 4.2), dpi=200)
     bottom = np.zeros(len(SUITES))
-    for c in CLASSES:
+    for c in classes:
         vals = np.array([get("all", s, c, "mean_class_mpki") for s in SUITES])
         ax.bar([SUITE_LABELS[s] for s in SUITES], vals, bottom=bottom, color=COLORS[c], label=LABELS[c], edgecolor="white", linewidth=0.6)
         bottom += vals
@@ -197,7 +203,7 @@ def main():
     print(f"traces: {len(rows)}")
     for role in ("train", "heldout", "all"):
         for s in SUITES:
-            top = sorted(((get(role, s, c, "mean_share"), c) for c in CLASSES), reverse=True)[:3]
+            top = sorted(((get(role, s, c, "mean_share"), c) for c in classes), reverse=True)[:3]
             print(f"{role:8s} {s:10s} n={get(role, s, 'stream', 'n_traces')}  " + "  ".join(f"{c} {100 * v:.0f}%" for v, c in top))
 
 

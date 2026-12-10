@@ -21,6 +21,21 @@ def new_document():
     st.element.rPr.rFonts.set(qn("w:eastAsia"), FONT)
     st.paragraph_format.space_after = Pt(6)
     st.paragraph_format.line_spacing = 1.0
+    # centred page number in the footer
+    fp = sec.footer.paragraphs[0]
+    fp.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    run = fp.add_run()
+    for tag, txt in (("begin", None), (None, "PAGE"), ("end", None)):
+        if tag:
+            el = OxmlElement("w:fldChar")
+            el.set(qn("w:fldCharType"), tag)
+        else:
+            el = OxmlElement("w:instrText")
+            el.set(qn("xml:space"), "preserve")
+            el.text = txt
+        run._element.append(el)
+    run.font.name = FONT
+    run.font.size = Pt(10)
     return doc
 
 

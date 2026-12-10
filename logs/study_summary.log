@@ -1,0 +1,13 @@
+traces: 29
+train    SPEC17     n=4  late 44%  reuse 39%  pagecross 9%
+train    ai-ml      n=5  late 68%  stride 8%  deltaset 8%
+train    gtrace_v2  n=5  code 28%  reuse 21%  cold 17%
+train    Graph      n=5  reuse 56%  cold 28%  late 7%
+heldout  SPEC17     n=1  late 43%  deltaset 36%  pagecross 16%
+heldout  ai-ml      n=3  late 66%  stride 20%  deltaset 8%
+heldout  gtrace_v2  n=3  code 31%  cold 25%  reuse 19%
+heldout  Graph      n=3  reuse 64%  deltaset 14%  late 9%
+all      SPEC17     n=5  late 44%  reuse 32%  deltaset 10%
+all      ai-ml      n=8  late 67%  stride 13%  deltaset 8%
+all      gtrace_v2  n=8  code 29%  cold 20%  reuse 20%
+all      Graph      n=8  reuse 59%  cold 17%  late 7%
